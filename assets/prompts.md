@@ -1,6 +1,12 @@
 # 圣诞帽工坊素材
 
-使用内置 imagegen 工具生成。原图保存在本目录，网页内嵌对应的 WebP 文件。第一张图保留透明通道，按两行三列切出六个独立贴图。
+使用内置 imagegen 工具生成或提取透明背景。网页内嵌六个从 hats.png 切出的透明 WebP 贴图，以及单独的奶诞帽 PNG。旧版示例头像和页面背景不再打包。
+
+## milk-hat.png
+
+素材取自用户提供的奶诞帽 JPG。
+
+Background extraction only. Use the provided original 1080x1080 JPEG artwork as the edit target. Produce a transparent PNG of the very same hand-drawn pink Santa hat with a yellow creature brim and little paws. Remove ONLY the contiguous outside white background to true alpha transparency. Keep the dark mauve slightly uneven hand drawn outline, original flat pastel colors and tiny features, both paws, both green eyes, blush marks, mouth, and crucially keep the whole white pom-pom within its outline at lower left opaque white. Do not recreate, stylize or clean up the drawing. Retain original pixels, proportions, tilt, position and full silhouette, including the outer outline. Absolutely no additions, drop shadows, stickers, white border, glow, text or checkerboard.
 
 ## hats.png
 

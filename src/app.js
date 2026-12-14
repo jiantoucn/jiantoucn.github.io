@@ -18,7 +18,8 @@ const defaultCrop = { x: .5, y: .5, scale: 1, angle: 0 };
 // Balance brim heights and pompom positions when switching between silhouettes.
 const fit = [
   [.52, 0, 0], [.48, -.004, -.003], [.50, -.025, -.003],
-  [.52, 0, 0], [.46, -.025, -.012], [.52, -.057, 0]
+  [.52, 0, 0], [.46, -.025, -.012], [.52, -.057, 0],
+  [.56, -.067, .045]
 ];
 let hat = { ...defaultHat };
 let crop = { ...defaultCrop };
