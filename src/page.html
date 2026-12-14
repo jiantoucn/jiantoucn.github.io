@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="上传头像，挑一顶圣诞帽，拖动、缩放和旋转，制作自己的圣诞头像。全程在本机处理。">
+  <title>圣诞头像生成器</title>
+  <link rel="icon" href="data:,">
+  <style>{{style.css}}</style>
+</head>
+<body>
+  <svg class="sprites" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="image" viewBox="0 0 24 24"><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7M3 17l5-5 4 4 3-3 6 6M18.5 2v7M15 5.5h7"/><circle cx="8" cy="8" r="1"/></symbol>
+      <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></symbol>
+      <symbol id="send" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><circle cx="5" cy="12" r="3"/><path d="M7.6 10.6l7.8-4.2M7.6 13.4l7.8 4.2"/></symbol>
+      <symbol id="turn" viewBox="0 0 24 24"><path d="M20 10a8.5 8.5 0 1 0-.4 6M20 4v6h-6"/></symbol>
+      <symbol id="undo" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 .7 6M3 4v6h6"/></symbol>
+      <symbol id="size" viewBox="0 0 24 24"><path d="M14 4h6v6M4 14v6h6M20 4L4 20"/></symbol>
+      <symbol id="crop" viewBox="0 0 24 24"><path d="M6 2v14q0 2 2 2h14M2 6h14q2 0 2 2v14"/></symbol>
+      <symbol id="check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10" stroke-width="3"/></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18L18 6"/></symbol>
+    </defs>
+  </svg>
+  <main>
+    <section class="editor empty" aria-label="头像编辑器">
+      <div class="photo">
+        <canvas id="avatar" width="1080" height="1080" tabindex="0" aria-label="头像预览，拖动或按方向键移动圣诞帽"></canvas>
+        <button id="pickPhoto" disabled><svg aria-hidden="true"><use href="#image"/></svg>上传头像</button>
+        <button id="transformHandle" class="handle" aria-label="拖动缩放和旋转圣诞帽，上下键缩放，左右键旋转" title="向内或向外拖动缩放，绕着帽子拖动旋转" hidden>
+          <svg aria-hidden="true" viewBox="0 0 28 28">
+            <path d="M5 5l18 18M5 12V5h7m4 18h7v-7M15 3.5a11 11 0 0 1 9.5 9.5l-4-2"/>
+          </svg>
+        </button>
+      </div>
+      <input type="file" id="file" accept="image/*" hidden disabled>
+      <div class="photo-actions">
+        <button id="upload" disabled><svg><use href="#image"/></svg><span>更换头像</span></button>
+        <button id="cropButton" hidden><svg><use href="#crop"/></svg><span>调整头像</span></button>
+        <button id="reset"><svg><use href="#undo"/></svg>重置</button>
+      </div>
+      <div class="settings">
+        <div id="hats" role="group" aria-label="帽子款式">
+          <button aria-pressed="true"><img src="{{santa.webp}}" alt="经典红帽"></button>
+          <button aria-pressed="false"><img src="{{elf.webp}}" alt="铃铛精灵帽"></button>
+          <button aria-pressed="false"><img src="{{reindeer.webp}}" alt="小鹿帽"></button>
+          <button aria-pressed="false"><img src="{{ribbon.webp}}" alt="粉色蝴蝶结帽"></button>
+          <button aria-pressed="false"><img src="{{snowflake.webp}}" alt="冰蓝雪花帽"></button>
+          <button aria-pressed="false"><img src="{{holly.webp}}" alt="冬青针织帽"></button>
+        </div>
+        <div class="adjust">
+          <div class="control">
+            <label for="scale"><svg><use href="#size"/></svg>大小</label>
+            <input id="scale" type="range" min="10" max="400" value="100">
+            <output for="scale" id="scaleValue">100%</output>
+          </div>
+          <div class="control">
+            <label for="angle"><svg><use href="#turn"/></svg>旋转</label>
+            <input id="angle" type="range" min="-180" max="180" value="0">
+            <output for="angle" id="angleValue">0°</output>
+          </div>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="action primary" id="download" disabled><svg><use href="#down"/></svg>导出头像</button>
+        <button class="action" id="share" disabled><svg><use href="#send"/></svg>分享</button>
+      </div>
+    </section>
+  </main>
+  <dialog id="preview" aria-labelledby="previewTitle">
+    <button id="dismiss" aria-label="关闭"><svg><use href="#close"/></svg></button>
+    <h2 id="previewTitle">你的圣诞头像</h2>
+    <img alt="合成后的圣诞头像" id="result">
+    <p></p>
+    <a class="action primary" download="christmas-avatar.png">下载 PNG 图片</a>
+  </dialog>
+  <div id="toast" role="status"></div>
+  <script>
+  "use strict";
+  {{gestures.js}}
+  {{export.js}}
+  {{app.js}}
+  </script>
+</body>
+</html>

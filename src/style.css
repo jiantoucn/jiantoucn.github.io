@@ -1,0 +1,241 @@
+:root {
+  --green: #14684f;
+  --ink: #212b29;
+  font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  color: var(--ink);
+  background: white;
+  -webkit-text-size-adjust: 100%;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  place-items: center;
+  padding: max(env(safe-area-inset-top), 16px) 16px max(env(safe-area-inset-bottom), 16px);
+}
+main {
+  width: min(100%, 480px, max(284px, 100vh - 252px));
+  width: min(100%, 480px, max(284px, 100svh - 252px));
+}
+[hidden] { display: none !important; }
+.sprites { position: absolute; width: 0; height: 0; }
+button, a, input {
+  padding: 0;
+  margin: 0;
+  border: none;
+  color: inherit;
+  font: inherit;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  text-decoration: none;
+}
+button, .action, label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-weight: 550;
+}
+button:active, .action:active { opacity: .78; }
+button:disabled { opacity: .6; cursor: wait; }
+:focus-visible { outline: 3px solid #3885bd; outline-offset: 2px; }
+svg {
+  width: 1.3em;
+  height: 1.3em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.photo { position: relative; }
+.empty .photo { margin-bottom: 20px; }
+.empty #avatar { visibility: hidden; }
+.empty .photo-actions, .editor:not(.empty) #pickPhoto { display: none; }
+#pickPhoto {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  gap: 12px;
+  border: 1.5px dashed #b9c9c3;
+  border-radius: 14px;
+  background: #f8faf9;
+  color: var(--green);
+}
+#pickPhoto svg { width: 36px; height: 36px; stroke-width: 1.5; }
+#avatar {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 14px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+#avatar:active { cursor: grabbing; }
+.handle {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  border-radius: 50%;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  cursor: grab;
+  color: var(--green);
+}
+.handle::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  background: #fffefa;
+  border: 1px solid #16463335;
+  border-radius: 50%;
+  box-shadow: 0 2px 7px #17271d40;
+}
+.handle svg { position: relative; stroke-width: 2.4; pointer-events: none; }
+.handle:active { cursor: grabbing; transform: scale(1.08); color: white; }
+.handle:active::before { background: var(--green); border: 2px solid white; }
+.cropping .handle, .cropping #hats, .editor:not(.cropping) .adjust { display: none; }
+
+.photo-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 5px 0 9px;
+}
+.photo-actions button {
+  min-height: 44px;
+  padding: 0 4px;
+  font-size: 15px;
+}
+#upload, .cropping #cropButton { color: var(--green); font-weight: 650; }
+#reset { color: #57605e; }
+#hats {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(5px, 1.6vw, 9px);
+}
+#hats button {
+  position: relative;
+  min-width: 0;
+  aspect-ratio: 1;
+  border-radius: 11px;
+  background: #f4f5f5;
+  border: 2px solid transparent;
+}
+#hats button[aria-pressed=true] {
+  background: #ecf7f2;
+  border-color: var(--green);
+}
+#hats img {
+  position: absolute;
+  width: 94%;
+  height: 94%;
+  object-fit: contain;
+  pointer-events: none;
+}
+.adjust { display: grid; gap: 4px; }
+.control { display: grid; grid-template-columns: auto 1fr 58px; align-items: center; gap: 15px; }
+label { font-weight: 600; font-size: 15px; gap: 7px; }
+output {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  font-size: 14px;
+  line-height: 28px;
+  background: #f4f5f5;
+  border-radius: 8px;
+  color: #365547;
+  font-weight: 600;
+}
+input[type=range] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  min-width: 0;
+  height: 36px;
+  --fill: linear-gradient(to right, var(--green) var(--pos), #e6e9e8 var(--pos));
+}
+input::-webkit-slider-runnable-track { height: 6px; background: var(--fill); border-radius: 9px; }
+input::-moz-range-track { height: 6px; background: var(--fill); border-radius: 9px; }
+input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  height: 19px;
+  width: 19px;
+  margin-top: -6.5px;
+  border: 2.5px solid white;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 1px 4px #203d2e5c;
+}
+input::-moz-range-thumb {
+  height: 15px;
+  width: 15px;
+  border: 2px solid white;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 1px 4px #203d2e5c;
+}
+
+.actions { display: grid; grid-template-columns: 1.65fr 1fr; gap: 12px; margin-top: 20px; }
+.action { height: 49px; border-radius: 11px; font-size: 16px; background: #f0f2f2; }
+.primary { color: white; background: var(--green); }
+h2 { font-size: 20px; margin: 0; }
+dialog {
+  text-align: center;
+  border: 0;
+  border-radius: 24px;
+  width: min(90vw, 420px);
+  background: white;
+  color: var(--ink);
+  padding: 24px;
+}
+dialog::backdrop { background: #0b261e94; }
+dialog #dismiss { position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; }
+dialog img { margin-top: 18px; width: min(100%, 50vh); border-radius: 14px; -webkit-touch-callout: default; }
+dialog p { font-size: 14px; }
+dialog .action { height: 48px; }
+#toast {
+  position: fixed;
+  left: 50%;
+  bottom: max(6vh, 25px);
+  transform: translateX(-50%);
+  padding: 12px 20px;
+  color: white;
+  background: #183828ed;
+  border-radius: 14px;
+  pointer-events: none;
+  width: max-content;
+  max-width: 90%;
+  text-align: center;
+  opacity: 0;
+  transition: opacity .18s;
+  font-size: 14px;
+}
+#toast.visible { opacity: 1; }
+
+@media (hover:hover) {
+  #pickPhoto:hover { border-color: var(--green); background: #f2f8f5; }
+  #hats button:hover { border-color: #83b4a3; }
+  .photo-actions button:hover { text-decoration: underline; }
+  .handle:hover::before { border-color: var(--green); }
+  .primary:not(:disabled):hover { background: #11533f; }
+  #share:enabled:hover { background: #e6e9e8; }
+}
+.empty .action:disabled { cursor: default; opacity: .48; }
+@media (max-width: 355px) {
+  body { padding-inline: 12px; }
+  .photo-actions button { font-size: 14px; gap: 4px; }
+}

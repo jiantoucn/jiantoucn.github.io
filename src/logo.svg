@@ -1,0 +1,40 @@
+<svg viewBox="0 0 482 100" aria-hidden="true" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <path id="spark" fill="#e9a237" d="M0-14Q2-2 10 0Q2 2 0 14Q-2 2-10 0Q-2-2 0-14Z"/>
+    <g id="letters" stroke-linecap="round" stroke-linejoin="round">
+      <g transform="translate(56 22) rotate(-6 32 32)">
+        <path d="M9 5Q32 4 55 6Q43 24 3 31M16 13Q33 26 61 29M32 32V60M12 44L52 43M4 61Q32 60 60 61"/>
+      </g>
+      <g transform="translate(132 16) rotate(-3 32 32)" stroke-width="var(--thin)">
+        <path d="M3 4L10 11M0 24L9 23L8 57L15 51M20 7L31 6L21 26L32 26Q31 50 19 62M20 40Q30 63 65 59M40 10L61 4M52 9L52 46M53 26H63M40 25L40 47H64"/>
+      </g>
+      <g transform="translate(209 14) rotate(1 32 32)" stroke-width="var(--thin)">
+        <path d="M0 45L0 15H22V43L20 44M11 2V63M32 23L31 4H65L64 23"/>
+        <path stroke-width="var(--fine)" d="M41 14H55M41 23H55M34 64V33H62V64M35 43H61M35 53H61M35 63H61"/>
+      </g>
+      <g transform="translate(286 16) rotate(3 32 32)">
+        <path d="M8 10Q34 8 56 9M32 10L31 55M2 57Q31 56 62 57"/>
+      </g>
+      <g transform="translate(360 22) rotate(7 32 32)" stroke-width="var(--medium)">
+        <path d="M2 23L22 22M12 6L12 49M1 53L23 46M41 2L46 10M27 18L63 17M38 20Q38 47 25 61M39 32H59Q60 49 55 61L47 60"/>
+      </g>
+    </g>
+  </defs>
+  <use href="#spark" x="21" y="53"/><use href="#spark" x="464" y="51"/>
+  <use href="#spark" transform="translate(38 31) scale(.54)"/><use href="#spark" transform="translate(448 76) scale(.54)"/>
+  <g style="--thin:15px;--medium:17px;--fine:14px" stroke-width="18">
+    <use href="#letters" stroke="#eed8aa" y="4"/>
+    <use href="#letters" stroke="#fffdf5"/>
+  </g>
+  <clipPath id="green"><rect x="278" width="160" height="100"/></clipPath>
+  <g style="--thin:7px;--medium:9px;--fine:6.3px" stroke-width="10">
+    <use href="#letters" stroke="#c73429"/>
+    <use href="#letters" stroke="#15583e" clip-path="url(#green)"/>
+  </g>
+  <g transform="translate(414 21) rotate(-8)">
+    <path fill="#29714b" d="M0 3Q-14-2-15-13Q-9-11-6-18Q4-12 0 3Z"/>
+    <path fill="#468455" d="M4 3Q10-10 26-9Q21-4 25 2Q13 8 4 3Z"/>
+    <circle cx="-2" cy="1" r="6" fill="#d93227"/><circle cx="8" cy="3" r="5.8" fill="#af241e"/>
+    <circle cx="2" cy="9" r="5.6" fill="#ee4630"/>
+  </g>
+</svg>
